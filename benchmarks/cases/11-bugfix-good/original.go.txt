@@ -1,0 +1,14 @@
+package pager
+
+import "errors"
+
+var ErrInvalidPage = errors.New("pager: invalid page")
+
+func Page[T any](items []T, page, perPage int) ([]T, error) {
+	start := (page - 1) * perPage
+	end := start + perPage
+	if end > len(items) {
+		end = len(items)
+	}
+	return items[start:end], nil
+}

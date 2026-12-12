@@ -1,0 +1,19 @@
+diff --git a/internal/api/users.go b/internal/api/users.go
+index 3f2a1c4..8b7d9e0 100644
+--- a/internal/api/users.go
++++ b/internal/api/users.go
+@@ -21,12 +21,16 @@ func (h *Handler) GetUser(w http.ResponseWriter, r *http.Request) {
+ 	id := chi.URLParam(r, "id")
+ 
+-	user, _ := h.store.GetUser(r.Context(), id)
++	user, err := h.store.GetUser(r.Context(), id)
++	if user == nil {
++		http.Error(w, "user not found", http.StatusNotFound)
++		return
++	}
+ 
+ 	w.Header().Set("Content-Type", "application/json")
+ 	if err := json.NewEncoder(w).Encode(toUserResponse(user)); err != nil {
+ 		h.log.Error("encode user", "err", err)
+ 	}
+ }

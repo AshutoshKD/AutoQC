@@ -1,0 +1,3 @@
+# raw stream logs from benchmark runs (large; reports are kept as .md)
+benchmarks/results/**/*.jsonl
+benchmarks/results/**/*.stderr
