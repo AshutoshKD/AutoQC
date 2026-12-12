@@ -35,7 +35,7 @@ AutoQC turns a repeatable review method into instructions any skill-capable assi
 The skill is the folder [`skills/autoqc/`](skills/autoqc/): `SKILL.md`, `references/` and `scripts/`. It follows the shared `SKILL.md` skill format (name and description at the top, then instructions) and uses only the `name` and `description` fields.
 
 ```bash
-git clone https://github.com/<your-username>/AutoQC.git
+git clone https://github.com/AshutoshKD/AutoQC.git
 ```
 
 | Tool | Where to put `skills/autoqc` | Status |
