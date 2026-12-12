@@ -20,7 +20,7 @@ if [[ "$MODE" == "static" ]]; then
   TOOLS=(--allowedTools "Read" "Glob" "Grep" "Skill" --disallowedTools "Bash" "Write" "Edit")
   PERMISSION="You do not have permission to execute any commands in this evaluation."
 else
-  TOOLS=(--allowedTools "Read" "Glob" "Grep" "Skill" "Write" "Bash(go:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(mkdir:*)" "Bash(cp:*)")
+  TOOLS=(--allowedTools "Read" "Glob" "Grep" "Skill" "Write" "Bash(go:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(mkdir:*)" "Bash(cp:*)" "Bash(python3:*)")
   PERMISSION="You may run go build/vet/test commands in this directory (it is a disposable copy)."
 fi
 

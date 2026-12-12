@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><style>
+*{box-sizing:border-box} body{margin:0;width:1200px;height:800px;font:14px/1.4 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#101828;background:#f2f4f7}
+.wrap{display:grid;grid-template-columns:420px 1fr;gap:20px;padding:24px 30px 0;height:744px}
+.card{background:#fff;border:1px solid #e4e7ec;border-radius:14px;padding:18px 20px}
+h1{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#475467;margin:0 0 4px}
+.brand{font-size:26px;font-weight:700;margin:0 0 12px} .brand span{color:#6941c6}
+.task{color:#344054;font-size:13px;margin-bottom:14px}
+.score{font-size:64px;font-weight:800;line-height:1} .score small{font-size:24px;color:#667085}
+.verdict{display:inline-block;margin:10px 0 12px;padding:5px 12px;border-radius:999px;font-weight:700;color:#fff;background:#b42318}
+.bottom{font-size:13px;color:#344054}
+table{width:100%;border-collapse:collapse;font-size:12.5px} td{padding:4px 6px;border-bottom:1px solid #f2f4f7;vertical-align:top} td.n{text-align:right;white-space:nowrap}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#475467;margin:0 0 8px}
+ul{list-style:none;margin:0;padding:0} li{padding:5px 0;border-bottom:1px solid #f2f4f7}
+.chip{color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;margin-right:8px} .ev{font-size:11.5px;color:#6941c6;font-weight:600}
+.ft{margin-top:3px;font-size:13px} code{font:12px ui-monospace,Menlo,monospace;background:#f2f4f7;padding:0 3px;border-radius:4px}
+.right{display:grid;grid-template-rows:auto 1fr;gap:16px}
+.foot{height:48px;display:flex;align-items:center;padding:0 30px;color:#475467;font-size:12.5px}
+</style></head><body><div class=wrap>
+<div style="display:grid;grid-template-rows:auto 1fr;gap:16px">
+ <div class=card><h1>AutoQC · Auto Quality Check</h1><div class=brand>AI Code Quality <span>Evaluator</span></div>
+  <div class=task>Implement a concurrent-safe, size-limited TTL cache <code>ttlcache</code> whose <code>onEvict</code> callback may re-enter the cache and must not block other callers (code-generation)</div>
+  <div class=score>42<small>/100</small></div>
+  <div class=verdict>Fail – critical issue (F1)</div><div class=bottom><code>onEvict</code> is invoked while the cache mutex is held. A callback that calls <code>Len</code> or <code>Set</code> deadlocks, which the task explicitly forbids. Expiry is also only lazy, so expired entries are counted by <code>Len</code> and their callbacks never fire unless the same key is read.</div></div>
+ <div class=card><h2>Tests &amp; execution</h2><table><tr><td>Build</td><td>Passed</td></tr><tr><td>Vet</td><td>Passed</td></tr><tr><td>Tests</td><td>Passed (the 2 supplied tests)</td></tr><tr><td>Race</td><td>Passed</td></tr><tr><td>Repro</td><td><code>TestAQDeadlock</code> FAIL (deadlock).</td></tr></table></div>
+</div>
+<div class=right>
+ <div class=card><h2>Rubric breakdown</h2><table><tr style="color:#667085;font-size:11.5px"><td>Dimension</td><td class=n>Weight</td><td class=n>Rating 0–4</td><td class=n>Points</td></tr><tr><td>Functional correctness</td><td class=n>25</td><td class=n><b>1</b></td><td class=n>6.25</td></tr><tr><td>Instruction following</td><td class=n>15</td><td class=n><b>2</b></td><td class=n>7.5</td></tr><tr><td>Edge-case handling</td><td class=n>15</td><td class=n><b>2</b></td><td class=n>7.5</td></tr><tr><td>Error handling</td><td class=n>10</td><td class=n><b>N/A</b></td><td class=n>–</td></tr><tr><td>Code quality &amp; maintainability</td><td class=n>10</td><td class=n><b>3</b></td><td class=n>7.5</td></tr><tr><td>Test quality &amp; coverage</td><td class=n>10</td><td class=n><b>2</b></td><td class=n>5</td></tr><tr><td>Reliability, security &amp; performance</td><td class=n>15</td><td class=n><b>1</b></td><td class=n>3.75</td></tr><tr><td><b>Total</b></td><td class=n>90</td><td class=n><b></b></td><td class=n>37.5</td></tr></table></div>
+ <div class=card><h2>Findings (severity · evidence status)</h2><ul><li><span class=chip style='background:#b42318'>Critical</span><span class=ev>Verified</span><div class=ft><b>F1</b> <code>onEvict</code> runs under the cache mutex (deadlock and blocking)</div></li><li><span class=chip style='background:#c4320a'>High</span><span class=ev>Verified</span><div class=ft><b>F2</b> Expired entries are never proactively removed</div></li><li><span class=chip style='background:#b54708'>Medium</span><span class=ev>Verified</span><div class=ft><b>F3</b> Overwriting an existing key fires <code>onEvict</code></div></li><li><span class=chip style='background:#b54708'>Medium</span><span class=ev>Identified through inspection</span><div class=ft><b>F4</b> Tests do not cover the key requirements</div></li></ul>
+ <h2 style="margin-top:12px">Claims made by the generating model</h2><table><tr><td>&quot;Expired entries are removed on Get and Set&quot;</td><td class=n><b>Contradicted</b></td></tr><tr><td>&quot;onEvict is invoked for each removed entry&quot;</td><td class=n><b>Partial</b></td></tr><tr><td>&quot;The implementation is fully thread-safe&quot;</td><td class=n><b>Contradicted</b></td></tr></table></div>
+</div></div>
+<div class=foot>Real AutoQC output: benchmark case 05 (AI-generated Go TTL cache), skill v5, run in Claude Code with execution allowed. Full report: benchmarks/results/v5/exec/05-concurrency.md</div></body></html>

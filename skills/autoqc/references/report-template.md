@@ -2,6 +2,8 @@
 
 Use these headings in this order. Replace `<…>`. Omit no section; write "None" where empty.
 
+The rubric table comes **before** the score on purpose: write the table, then copy its Total into **Result**. Never state a score before the table that produces it. In the Total row, write out the addition of every Points value (skip N/A rows) so the sum can be checked line by line.
+
 ```markdown
 # AutoQC Evaluation Report
 
@@ -9,14 +11,6 @@ Use these headings in this order. Replace `<…>`. Omit no section; write "None"
 - **Task:** <one line> (<code-generation | bug-fix>)
 - **Input reviewed:** <files / diff / snippet actually supplied>
 - **Capabilities used:** <static inspection only | shell execution: commands listed below>
-- **Overall score:** <NN>/100
-- **Verdict:** <Excellent | Good | Needs improvement | Poor | Fail – critical issue (F#)> <(Provisional) if applicable>
-- **Bottom line:** <1–2 sentences: the most important thing a reviewer must know>
-
-## Requirement coverage
-| ID | Requirement | Status | Evidence |
-|---|---|---|---|
-| R1 | <requirement> | Satisfied / Partial / Not satisfied / Unverifiable | <code reference or finding ID> |
 
 ## Rubric breakdown
 | Dimension | Weight | Rating (0–4) | Points | Justification |
@@ -28,11 +22,21 @@ Use these headings in this order. Replace `<…>`. Omit no section; write "None"
 | Code quality & maintainability | 10 | | | |
 | Test quality & coverage | 10 | | | |
 | Reliability, security & performance | 15 | | | |
-| **Total** | <applicable weight> | | <sum> | Score = <sum> / <applicable weight> × 100 = <NN> |
+| **Total** | <applicable weight> | | <sum> | <p1> + <p2> + … + <p7> = <sum>; Score = <sum> / <applicable weight> × 100 = <NN> |
+
+## Result
+- **Overall score:** <NN>/100 ← copy the Total row's score; do not recompute or estimate
+- **Verdict:** <Excellent | Good | Needs improvement | Poor | Fail – critical issue (F#)> <(Provisional) if applicable>
+- **Bottom line:** <1–2 sentences: the most important thing a reviewer must know>
+
+## Requirement coverage
+| ID | Requirement | Status | Evidence |
+|---|---|---|---|
+| R1 | <requirement> | Satisfied / Partial / Not satisfied / Unverifiable | <code reference or finding ID> |
 
 ## Findings
 ### F1 – <title>
-- **Severity:** <Critical | High | Medium | Low> · **Evidence:** <Verified | Identified through inspection | Potential risk> · **Dimension:** <dimension>
+- **Severity:** <Critical | High | Medium | Low> · **Evidence:** <Verified | Verified (stub harness) | Identified through inspection | Potential risk> · **Dimension:** <dimension>
 - **Location:** `<file>:<line>` / `<func>`
 - **Code:** `<short quote>`
 - **Trigger and impact:** <concrete scenario → wrong result>

@@ -114,7 +114,9 @@ N/A rules:
 
 Score calculation (show it):
 `dimension points = rating / 4 × weight`
-`overall = Σ points / Σ applicable weights × 100`, rounded to the nearest integer.
+`overall = Σ points / Σ applicable weights × 100`, rounded half-up to the nearest integer.
+
+The score is purely mechanical. **Never adjust the computed score by hand** (no "rounded down for…", no bonus or penalty points). If a concern should lower the score, lower the relevant dimension's rating and justify it in that row.
 
 ### Step 11 – Determine the verdict
 Score bands: 90–100 **Excellent**, 75–89 **Good**, 60–74 **Needs improvement**, below 60 **Poor**.
@@ -122,7 +124,16 @@ Override: if any non-rejected finding is **Critical** (any evidence status excep
 Add **(Provisional)** to the verdict when context gaps prevent judging a core requirement.
 
 ### Step 12 – Write the report
+Finish Steps 7–11 completely **before** writing the report. If execution in Step 7 adds, removes, or re-grades a finding, redo Steps 10–11. In the report, the rubric table comes before the **Result** section: write the table, then copy its Total into Result. Never write a score anywhere before the table that produces it.
 Use the template in `references/report-template.md` exactly (section order and headings). Keep it concise: findings first by severity; no padding. End with the JSON summary block.
 
+### Step 13 – Consistency self-check (mandatory)
+Before returning, verify and fix:
+- Each Points cell equals rating / 4 × weight. Re-add the Points column term by term (the Total row shows the addition) and confirm the sum. The Result score, the Total row and the JSON `score` are the same number.
+- The verdict follows Step 11 (Critical → Fail; otherwise the score band), and the Summary verdict matches the JSON verdict.
+- Every finding cited in the rubric exists, and every `Verified` label has a command and output in "Tests and execution". With no execution, no finding is `Verified` and every check says `Not run`.
+- Severity and evidence labels in the findings match the JSON summary.
+If you can run Python, also save the report to a temporary file and run `python3 scripts/check-report.py <file>` from this skill's folder, then fix anything it flags. Never correct an error by adding a note: edit the inconsistent values so the report is consistent.
+
 ## Behaviour without the reference files
-If the `references/` files are unavailable in your host, still follow this file. The essentials: Go checks include goroutine leaks, locks held across callbacks/I/O, unsynchronised map access, ignored errors, nil dereference, closing channels twice, missing `rows.Close`/`resp.Body.Close`, context cancellation, integer overflow/off-by-one, and slice aliasing. Report headings: Summary, Requirement coverage, Rubric breakdown, Findings, Tests and execution, Claims check, Limitations, Considered and rejected, Next steps, JSON summary.
+If the `references/` files are unavailable in your host, still follow this file. The essentials: Go checks include goroutine leaks, locks held across callbacks/I/O, unsynchronised map access, ignored errors, nil dereference, closing channels twice, missing `rows.Close`/`resp.Body.Close`, context cancellation, integer overflow/off-by-one, and slice aliasing. Report headings: Summary, Rubric breakdown, Result (score copied from the rubric Total), Requirement coverage, Findings, Tests and execution, Claims check, Limitations, Considered and rejected, Next steps, JSON summary.
